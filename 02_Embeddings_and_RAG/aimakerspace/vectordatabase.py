@@ -13,6 +13,11 @@ def cosine_similarity(vector_a: np.array, vector_b: np.array) -> float:
     return dot_product / (norm_a * norm_b)
 
 
+def euclidean_distance(vector_a: np.array, vector_b: np.array) -> float:
+    """Computes the negative Euclidean distance between two vectors (for similarity sorting)."""
+    return -np.linalg.norm(vector_a - vector_b)
+
+
 class VectorDatabase:
     def __init__(self, embedding_model: EmbeddingModel = None):
         self.vectors = defaultdict(np.array)
@@ -27,6 +32,15 @@ class VectorDatabase:
         k: int,
         distance_measure: Callable = cosine_similarity,
     ) -> List[Tuple[str, float]]:
+        """
+        Search for the top-k most similar vectors using the specified distance metric.
+        Args:
+            query_vector (np.array): The query vector.
+            k (int): Number of top results to return.
+            distance_measure (Callable): Similarity or distance function. Options: cosine_similarity (default), euclidean_distance.
+        Returns:
+            List[Tuple[str, float]]: List of (text, score) tuples.
+        """
         scores = [
             (key, distance_measure(query_vector, vector))
             for key, vector in self.vectors.items()
@@ -40,6 +54,16 @@ class VectorDatabase:
         distance_measure: Callable = cosine_similarity,
         return_as_text: bool = False,
     ) -> List[Tuple[str, float]]:
+        """
+        Search for the top-k most similar texts to the query text using the specified distance metric.
+        Args:
+            query_text (str): The query string.
+            k (int): Number of top results to return.
+            distance_measure (Callable): Similarity or distance function. Options: cosine_similarity (default), euclidean_distance.
+            return_as_text (bool): If True, return only the texts, not scores.
+        Returns:
+            List[Tuple[str, float]] or List[str]: List of (text, score) tuples or just texts.
+        """
         query_vector = self.embedding_model.get_embedding(query_text)
         results = self.search(query_vector, k, distance_measure)
         return [result[0] for result in results] if return_as_text else results
