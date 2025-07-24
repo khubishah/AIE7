@@ -1,0 +1,8 @@
+README.md
+main.py
+pyproject.toml
+investment_research_backend.egg-info/PKG-INFO
+investment_research_backend.egg-info/SOURCES.txt
+investment_research_backend.egg-info/dependency_links.txt
+investment_research_backend.egg-info/requires.txt
+investment_research_backend.egg-info/top_level.txt

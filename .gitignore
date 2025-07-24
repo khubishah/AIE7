@@ -1,2 +1,18 @@
 .DS_Store
 .env
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Node.js dependencies
+node_modules/
+
+# Sensitive files
+credentials.json
+token.json
+*.key
+*.pem
+.env.*
+!.env.example

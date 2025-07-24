@@ -1,0 +1,121 @@
+Metadata-Version: 2.4
+Name: investment-research-backend
+Version: 1.0.0
+Summary: FastAPI backend for Investment Research Assistant with LangGraph integration
+Author-email: Investment Research Team <shah.khubi@gmail.com>
+License: MIT
+Requires-Python: >=3.13
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.104.1
+Requires-Dist: uvicorn[standard]>=0.24.0
+Requires-Dist: websockets>=12.0
+Requires-Dist: python-socketio>=5.10.0
+Requires-Dist: pydantic>=2.5.0
+Requires-Dist: python-multipart>=0.0.6
+Requires-Dist: langgraph>=0.2.0
+Requires-Dist: langchain>=0.3.0
+Requires-Dist: langchain-openai>=0.2.0
+Requires-Dist: langchain-community>=0.3.0
+Requires-Dist: langchain-core>=0.3.0
+Requires-Dist: langchain-google-community[gmail]>=0.1.0
+Requires-Dist: langsmith>=0.1.0
+Requires-Dist: yfinance>=0.2.28
+Requires-Dist: tavily-python>=0.4.0
+Requires-Dist: openai>=1.40.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: pandas>=2.0.0
+Requires-Dist: numpy>=1.24.0
+Requires-Dist: requests>=2.31.0
+Requires-Dist: google-auth>=2.23.0
+Requires-Dist: google-auth-oauthlib>=1.1.0
+Requires-Dist: google-auth-httplib2>=0.2.0
+Requires-Dist: google-api-python-client>=2.100.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4.0; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.21.0; extra == "dev"
+Requires-Dist: httpx>=0.25.0; extra == "dev"
+Requires-Dist: black>=23.0.0; extra == "dev"
+Requires-Dist: ruff>=0.1.0; extra == "dev"
+
+# Investment Research Backend
+
+FastAPI backend server with WebSocket support for real-time streaming from the LangGraph Investment Research Assistant.
+
+## 🚀 Quick Start with uv
+
+### Prerequisites
+- Python 3.9+
+- [uv](https://docs.astral.sh/uv/) installed
+
+### Installation & Setup
+
+```bash
+# Navigate to backend directory
+cd backend
+
+# Install dependencies with uv
+uv sync
+
+# Start development server
+uv run uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+The server will be available at `http://localhost:8000`
+
+## 📋 Available Commands
+
+```bash
+# Install dependencies
+uv sync
+
+# Start development server (with auto-reload)
+uv run uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+# Start production server
+uv run uvicorn main:app --host 0.0.0.0 --port 8000
+
+# Install development dependencies
+uv sync --dev
+
+# Run linting
+uv run ruff check .
+
+# Format code
+uv run black .
+
+# Run tests
+uv run pytest
+```
+
+## 🔧 Development
+
+### Environment
+- Development dependencies include pytest, black, ruff for testing and code quality
+- Auto-reload enabled in development mode
+- CORS configured for frontend integration
+
+### WebSocket Endpoints
+- `ws://localhost:8000/ws/{session_id}` - Real-time analysis streaming
+
+### REST Endpoints
+- `GET /` - API status
+- `GET /health` - Health check
+- `POST /analyze` - Start analysis (alternative to WebSocket)
+- `GET /sessions/{session_id}` - Session status
+- `GET /docs` - FastAPI auto-generated documentation
+
+## 🏗️ Architecture
+
+The backend serves as a bridge between the React frontend and the LangGraph agent:
+
+1. **WebSocket Server** - Handles real-time connections
+2. **Connection Manager** - Manages multiple concurrent sessions
+3. **Analysis Orchestrator** - Streams updates from LangGraph execution
+4. **Session Management** - Tracks progress and state per user
+
+## 🔗 Integration
+
+This backend integrates with:
+- **Frontend**: React app on `localhost:3000`
+- **LangGraph Agent**: `../investment_research_assistant.py`
+- **External APIs**: OpenAI, Tavily, Yahoo Finance, Gmail (via LangGraph agent) 

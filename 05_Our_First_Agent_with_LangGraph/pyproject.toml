@@ -1,15 +1,111 @@
 [project]
-name = "05-our-first-agent-with-langgraph"
-version = "0.1.0"
-description = "Add your description here"
+name = "investment-research-assistant"
+version = "1.0.0"
+description = "Production-ready investment analysis agent built with LangGraph following best practices"
+authors = [
+    {name = "Investment Research Assistant", email = "dev@example.com"},
+]
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "arxiv>=2.2.0",
-    "jupyter>=1.1.1",
-    "langchain-community>=0.3.27",
-    "langchain-openai>=0.3.27",
-    "langgraph>=0.5.1",
-    "langsmith>=0.4.4",
-    "tavily-python>=0.7.9",
+    # Core LangChain and LangGraph
+    "langgraph>=0.2.0",
+    "langchain>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-community>=0.3.0",
+    "langchain-core>=0.3.0",
+    
+    # Gmail integration with Google Community package
+    "langchain-google-community[gmail]>=0.1.0",
+    
+    # LangSmith for evaluation
+    "langsmith>=0.1.0",
+    
+    # Financial data
+    "yfinance>=0.2.28",
+    
+    # Web search capabilities
+    "tavily-python>=0.4.0",
+    
+    # Core Python packages
+    "openai>=1.40.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    
+    # Data processing
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "requests>=2.31.0",
+    
+    # Google API dependencies for Gmail
+    "google-auth>=2.23.0",
+    "google-auth-oauthlib>=1.1.0", 
+    "google-auth-httplib2>=0.2.0",
+    "google-api-python-client>=2.100.0",
 ]
+
+[project.optional-dependencies]
+dev = [
+    # Development and testing
+    "jupyter>=1.0.0",
+    "matplotlib>=3.7.0",
+    "plotly>=5.17.0",
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "flake8>=6.0.0",
+    "mypy>=1.5.0",
+]
+
+visualization = [
+    # Optional visualization tools
+    "matplotlib>=3.7.0",
+    "plotly>=5.17.0",
+    "seaborn>=0.12.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/investment-research-assistant"
+Documentation = "https://github.com/investment-research-assistant/docs"
+Repository = "https://github.com/investment-research-assistant.git"
+"Bug Tracker" = "https://github.com/investment-research-assistant/issues"
+
+[project.scripts]
+investment-assistant = "investment_research_assistant:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = [
+    "jupyter>=1.0.0",
+    "matplotlib>=3.7.0", 
+    "plotly>=5.17.0",
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py39']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = [
+    "yfinance.*",
+    "tavily.*",
+    "langsmith.*",
+]
+ignore_missing_imports = true

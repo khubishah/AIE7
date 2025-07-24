@@ -1,0 +1,88 @@
+[project]
+name = "investment-research-backend"
+version = "1.0.0"
+description = "FastAPI backend for Investment Research Assistant with LangGraph integration"
+authors = [
+    {name = "Investment Research Team", email = "shah.khubi@gmail.com"},
+]
+dependencies = [
+    # FastAPI backend dependencies
+    "fastapi>=0.104.1",
+    "uvicorn[standard]>=0.24.0",
+    "websockets>=12.0",
+    "python-socketio>=5.10.0",
+    "pydantic>=2.5.0",
+    "python-multipart>=0.0.6",
+    
+    # LangGraph agent dependencies
+    "langgraph>=0.2.0",
+    "langchain>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-community>=0.3.0",
+    "langchain-core>=0.3.0",
+    
+    # Gmail integration with Google Community package
+    "langchain-google-community[gmail]>=0.1.0",
+    
+    # LangSmith for evaluation
+    "langsmith>=0.1.0",
+    
+    # Financial data
+    "yfinance>=0.2.28",
+    
+    # Web search capabilities
+    "tavily-python>=0.4.0",
+    
+    # Core Python packages
+    "openai>=1.40.0",
+    "python-dotenv>=1.0.0",
+    
+    # Data processing
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "requests>=2.31.0",
+    
+    # Google API dependencies for Gmail
+    "google-auth>=2.23.0",
+    "google-auth-oauthlib>=1.1.0", 
+    "google-auth-httplib2>=0.2.0",
+    "google-api-python-client>=2.100.0",
+]
+requires-python = ">=3.13"
+readme = "README.md"
+license = {text = "MIT"}
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "httpx>=0.25.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[tool.uv]
+package = true
+dev-dependencies = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "httpx>=0.25.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+
+
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+
+[tool.ruff]
+select = ["E", "F", "W", "C90", "I", "N", "UP", "B", "A", "C4", "T20"]
+ignore = ["E501"]  # Line too long (handled by black)
+line-length = 88
+target-version = "py39"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"] 
