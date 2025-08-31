@@ -1,4 +1,4 @@
-<p align = "center" draggable=”false” ><img src="https://github.com/AI-Maker-Space/LLM-Dev-101/assets/37101144/d1343317-fa2f-41e1-8af1-1dbb18399719" 
+sour<p align = "center" draggable=”false” ><img src="https://github.com/AI-Maker-Space/LLM-Dev-101/assets/37101144/d1343317-fa2f-41e1-8af1-1dbb18399719" 
      width="200px"
      height="auto"/>
 </p>
@@ -38,6 +38,41 @@ Run the repository and complete the following:
 - Create and deploy a locally hosted MCP server with FastMCP.
 - Extend your tools in `tools.py` to allow your LangGraph to consume the MCP Server.
 </details>
+
+# MCP integration (true Model Context Protocol)
+
+Minimal FastMCP server plus client adapter is included.
+
+1) Install deps and env
+
+```
+uv sync
+cp .env.example .env  # if present; otherwise create .env and set OPENAI_API_KEY
+```
+
+2) Start LangGraph dev server (the MCP server will be spawned automatically)
+
+```
+uv run langgraph dev
+```
+
+3) Open Studio
+
+Go to https://smith.langchain.com/studio?baseUrl=http://localhost:2024
+
+4) Try the MCP tools via `Simple Agent`
+
+- Prompt ideas:
+  - "Use the echo tool to echo 'hello world'."
+  - "Add 3 and 5 using the MCP add tool."
+
+Notes
+
+- The MCP server is `mcp_server.py` and exposes two tools: `echo(message: str)` and `add(a: float, b: float)`.
+- `app/tools.py` uses `langchain_mcp_adapters` to launch the server via stdio and load tools dynamically into the tool belt.
+- You can override the launch via env vars:
+  - `MCP_SERVER_COMMAND` (default: `python`)
+  - `MCP_SERVER_ARGS` (default: `<repo>/mcp_server.py`)
 
 # Ship 🚢
 
